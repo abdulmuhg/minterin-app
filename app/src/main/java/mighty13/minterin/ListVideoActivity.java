@@ -5,6 +5,8 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import android.os.Bundle;
+import android.view.View;
+import android.widget.ImageButton;
 import android.widget.ProgressBar;
 
 import java.util.ArrayList;
@@ -13,6 +15,7 @@ import java.util.List;
 public class ListVideoActivity extends AppCompatActivity {
 
     ProgressBar progBar;
+    ImageButton btnBack;
     private RecyclerView recyclerView;
     private RecyclerView.Adapter adapter;
     private List<ListVideo> dummyList;
@@ -21,6 +24,15 @@ public class ListVideoActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.materi_konten);
+
+        //Back Button
+        btnBack = findViewById(R.id.btn_back_konten);
+        btnBack.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                onBackPressed();
+            }
+        });
 
         //Set Dummy Progress Bar
         progBar = findViewById(R.id.progressBar);

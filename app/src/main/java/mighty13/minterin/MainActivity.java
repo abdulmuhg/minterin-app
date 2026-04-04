@@ -91,11 +91,10 @@ public class MainActivity extends AppCompatActivity {
         civProfPict.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                openGallery();
                 if (Build.VERSION.SDK_INT >= 22) {
                     checkAndRequestForPermission();
                 } else {
-                    //openGallery()
+                    openGallery();
                 }
             }
         });
@@ -166,32 +165,45 @@ public class MainActivity extends AppCompatActivity {
 
     }
 
-    private void updateUserInfo(final String usernameValue, Uri pickedImgUri, final FirebaseUser currentUser) {
-        StorageReference mStorage = FirebaseStorage.getInstance().getReference().child("user_photos");
-        final StorageReference imageFilePath = mStorage.child(pickedImgUri.getLastPathSegment());
-        imageFilePath.putFile(pickedImgUri).addOnSuccessListener(new OnSuccessListener<UploadTask.TaskSnapshot>() {
-            @Override
-            public void onSuccess(UploadTask.TaskSnapshot taskSnapshot) {
-                //Upload image success
-                //now we can get out image uri
-                imageFilePath.getDownloadUrl().addOnSuccessListener(new OnSuccessListener<Uri>() {
-                    @Override
-                    public void onSuccess(Uri uri) {
-                        UserProfileChangeRequest profileUpdate = new UserProfileChangeRequest.Builder()
-                                .setDisplayName(usernameValue)
-                                .setPhotoUri(uri)
-                                .build();
-                        currentUser.updateProfile(profileUpdate)
-                                .addOnCompleteListener(new OnCompleteListener<Void>() {
-                                    @Override
-                                    public void onComplete(@NonNull Task<Void> task) {
+    private void updateUserInfo(final String usernameValue, @Nullable Uri pickedImgUri, final FirebaseUser currentUser) {
+        if (pickedImgUri != null) {
+            StorageReference mStorage = FirebaseStorage.getInstance().getReference().child("user_photos");
+            final StorageReference imageFilePath = mStorage.child(pickedImgUri.getLastPathSegment());
+            imageFilePath.putFile(pickedImgUri).addOnSuccessListener(new OnSuccessListener<UploadTask.TaskSnapshot>() {
+                @Override
+                public void onSuccess(UploadTask.TaskSnapshot taskSnapshot) {
+                    //Upload image success
+                    //now we can get out image uri
+                    imageFilePath.getDownloadUrl().addOnSuccessListener(new OnSuccessListener<Uri>() {
+                        @Override
+                        public void onSuccess(Uri uri) {
+                            UserProfileChangeRequest profileUpdate = new UserProfileChangeRequest.Builder()
+                                    .setDisplayName(usernameValue)
+                                    .setPhotoUri(uri)
+                                    .build();
+                            currentUser.updateProfile(profileUpdate)
+                                    .addOnCompleteListener(new OnCompleteListener<Void>() {
+                                        @Override
+                                        public void onComplete(@NonNull Task<Void> task) {
 
-                                    }
-                                });
-                    }
-                });
-            }
-        });
+                                        }
+                                    });
+                        }
+                    });
+                }
+            });
+        } else {
+            UserProfileChangeRequest profileUpdate = new UserProfileChangeRequest.Builder()
+                    .setDisplayName(usernameValue)
+                    .build();
+            currentUser.updateProfile(profileUpdate)
+                    .addOnCompleteListener(new OnCompleteListener<Void>() {
+                        @Override
+                        public void onComplete(@NonNull Task<Void> task) {
+
+                        }
+                    });
+        }
     }
 
     @Override

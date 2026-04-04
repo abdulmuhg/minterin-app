@@ -5,17 +5,21 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
+import android.widget.ImageButton;
 import android.widget.ListView;
 import android.widget.TextView;
 
 public class MataKuliahActivity extends AppCompatActivity {
 
     ListView listView;
+    ImageButton btnBack;
     String judul_materi[] = {"Himpunan", "Aljabar", "Integral", "Turunan", "Persamaan", "Pertidaksamaan"};
     int jumlah_video[] = {12, 9, 13, 8, 5, 7};
     @Override
@@ -23,10 +27,27 @@ public class MataKuliahActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.materi_matkul);
 
+        //Back Button
+        btnBack = findViewById(R.id.btn_back_matkul);
+        btnBack.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                onBackPressed();
+            }
+        });
+
         //ListView
         listView = findViewById(R.id.lv_materi_matkul);
         MyAdapter adapterlist = new MyAdapter(this, judul_materi, jumlah_video);
         listView.setAdapter(adapterlist);
+
+        listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
+                Intent intent = new Intent(MataKuliahActivity.this, ListVideoActivity.class);
+                startActivity(intent);
+            }
+        });
     }
 
     class MyAdapter extends ArrayAdapter<String> {

@@ -2,8 +2,6 @@
 
 An Android e-learning app prototype for Telkom University students: sign up, pick a course, and browse its lessons as short video lists. Built by a small team during a lab internship in mid-2019.
 
-*Minterin* comes from the Indonesian word *pinter* (smart), roughly "make smarter".
-
 ![Java](https://img.shields.io/badge/Java-Android-ED8B00?logo=openjdk&logoColor=white)
 ![Firebase](https://img.shields.io/badge/Firebase-Auth%20%C2%B7%20Realtime%20DB%20%C2%B7%20Storage-FFCA28?logo=firebase&logoColor=black)
 ![Min SDK](https://img.shields.io/badge/min%20SDK-21-brightgreen)
